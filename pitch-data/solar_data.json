@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "project": "ROOFWISE / SolarScope 3D",
+    "problem_code": "EN2-26",
+    "live_backend_docs": "https://prime-vectors.onrender.com/docs",
+    "region": "Jaipur, Rajasthan (JVVNL DISCOM)",
+    "currency": "INR"
+  },
+  "core_tech_stack": {
+    "ai_vision": "Gemini 3.5 Flash Lite (auto-retry + safety fallback built-in)",
+    "solar_irradiance": "European Commission PVGIS 5.3 live coordinate-based yield",
+    "finance_engine": "FastAPI on Render — JVVNL tariffs, PM Surya Ghar, 5-yr 40% WDV Accelerated Depreciation, 25-yr degradation + escalation, CSV report"
+  },
+  "subsidy_schemes": {
+    "residential_pm_surya_ghar": {
+      "1_kw_inr": 30000,
+      "2_kw_inr": 60000,
+      "3_kw_and_above_cap_inr": 78000
+    },
+    "commercial_industrial": {
+      "subsidy_inr": 0,
+      "accelerated_depreciation_rate": 0.40,
+      "default_tax_rate": 0.25
+    }
+  },
+  "electricity_tariffs_jaipur_jvvnl": {
+    "residential_inr_per_kwh": 8.0,
+    "industrial_inr_per_kwh": 9.5
+  },
+  "solar_benchmarks": {
+    "panel_watt_w": 550,
+    "panel_area_with_spacing_sqm": 2.6,
+    "pvgis_live_jaipur_yield_kwh_per_kw_yr": 1449.5,
+    "installation_cost_per_kw_inr": {
+      "residential": 55000,
+      "industrial": 48000
+    },
+    "degradation_rate": 0.005,
+    "tariff_escalation_rate": 0.03,
+    "co2_kg_per_kwh": 0.82
+  }
+}

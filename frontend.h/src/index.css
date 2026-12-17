@@ -1,0 +1,95 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: #F4F6F4;
+    color: #080809;
+    font-family: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Tabular numerals for telemetry & financial values */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4F6F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(176, 192, 181, 0.75);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5BA898;
+}
+
+/* Leaflet editorial light-sage theme adjustments */
+.leaflet-container {
+  background: #EDF1EE;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.leaflet-control-attribution {
+  background: rgba(254, 254, 254, 0.9) !important;
+  color: #57635D !important;
+  font-size: 10px !important;
+  border-top-left-radius: 6px;
+  border-top: 1px solid rgba(176, 192, 181, 0.6);
+  border-left: 1px solid rgba(176, 192, 181, 0.6);
+}
+
+.leaflet-control-attribution a {
+  color: #32554F !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #080809 !important;
+  color: #FEFEFE !important;
+  border: 1px solid rgba(176, 192, 181, 0.3);
+  box-shadow: 0 12px 28px rgba(8, 8, 9, 0.25) !important;
+}
+
+/* Subtle architectural grid surface utility */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(176, 192, 181, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(176, 192, 181, 0.28) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #080809 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-container {
+    background: #ffffff !important;
+    color: #080809 !important;
+    border-color: #B0C0B5 !important;
+    box-shadow: none !important;
+  }
+}

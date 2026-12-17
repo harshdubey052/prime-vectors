@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "city": "Jaipur, Rajasthan, India",
+    "source_sync": "Synced with backend/data/jaipur_data.json & https://prime-vectors.onrender.com/docs",
+    "pvgis_live_yield_kwh_per_kw_yr": 1449.5
+  },
+  "locations": [
+    {
+      "id": "home-vdn",
+      "label": "1. Residential — Vidyadhar Nagar Home (Jaipur)",
+      "building_type": "residential",
+      "lat": 26.9612,
+      "lng": 75.7788,
+      "area_sqm": 120,
+      "monthly_bill_inr": 4500,
+      "verified_live_output": {
+        "capacity_kw": 4.4,
+        "panel_count": 8,
+        "annual_yield_per_kw": 1449.5,
+        "installation_cost_inr": 242000,
+        "subsidy_inr": 78000,
+        "net_cost_inr": 164000,
+        "payback_years": 3.1,
+        "net_25yr_profit_inr": 1575426,
+        "co2_saved_tons": 130.7
+      }
+    },
+    {
+      "id": "campus-kukas",
+      "label": "2. Institutional/Industrial — Arya College Campus, Kukas (Jaipur)",
+      "building_type": "industrial",
+      "lat": 27.0289,
+      "lng": 75.8938,
+      "area_sqm": 850,
+      "monthly_bill_inr": 150000,
+      "verified_live_output": {
+        "capacity_kw": 130.35,
+        "panel_count": 237,
+        "annual_yield_per_kw": 1449.5,
+        "installation_cost_inr": 6256800,
+        "subsidy_inr": 0,
+        "ad_tax_savings_5yr_inr": 1442568,
+        "net_cost_inr": 4814232,
+        "payback_years": 2.8,
+        "net_25yr_profit_inr": 56378332,
+        "co2_saved_tons": 3873.3
+      }
+    },
+    {
+      "id": "factory-sitapura",
+      "label": "3. Commercial/Industrial — Sitapura Industrial Unit (Jaipur)",
+      "building_type": "industrial",
+      "lat": 26.7824,
+      "lng": 75.8266,
+      "area_sqm": 600,
+      "monthly_bill_inr": 95000,
+      "verified_live_output": {
+        "capacity_kw": 82.5,
+        "panel_count": 150,
+        "annual_yield_per_kw": 1449.5,
+        "installation_cost_inr": 3960000,
+        "subsidy_inr": 0,
+        "ad_tax_savings_5yr_inr": 913018,
+        "net_cost_inr": 3046982,
+        "payback_years": 2.8,
+        "net_25yr_profit_inr": 35682507,
+        "co2_saved_tons": 2451.5
+      }
+    }
+  ]
+}

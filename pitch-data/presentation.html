@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROOFWISE / SolarScope 3D — Problem Code EN2-26</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --card-border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --sky: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #13203b 0%, var(--bg) 55%);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .deck { position: relative; width: 100%; height: 100%; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 48px 68px 80px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .slide.active { display: flex; opacity: 1; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      width: fit-content;
+      margin-bottom: 18px;
+    }
+
+    h1 { font-size: 3.4rem; line-height: 1.1; font-weight: 800; margin-bottom: 16px; }
+    h2 { font-size: 2.3rem; line-height: 1.15; font-weight: 750; margin-bottom: 22px; }
+    .subtitle { font-size: 1.24rem; color: var(--muted); max-width: 880px; line-height: 1.5; }
+    .accent-gold { color: var(--gold); }
+    .accent-emerald { color: var(--emerald); }
+    .accent-sky { color: var(--sky); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 12px; }
+
+    .card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--text); }
+    .card p, .card li { color: var(--muted); font-size: 1rem; line-height: 1.55; }
+
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    ul.clean li::before { content: "▸ "; color: var(--gold); font-weight: bold; }
+
+    .stat { font-size: 2.2rem; font-weight: 800; color: var(--gold); margin: 6px 0; }
+    .stat.emerald { color: var(--emerald); }
+    .stat.sky { color: var(--sky); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--card-border); font-size: 0.96rem; }
+    th { background: rgba(30, 41, 59, 0.8); color: var(--gold); font-weight: 700; font-size: 0.88rem; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+
+    .arch-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: center; gap: 12px; margin-top: 22px; }
+    .arch-node {
+      background: linear-gradient(145deg, #111c33, #0b1222);
+      border: 1px solid #2b3b59;
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .arch-arrow { font-size: 1.8rem; color: var(--gold); font-weight: 800; }
+
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: rgba(56, 189, 248, 0.14); color: var(--sky); }
+    .highlight-box { margin-top: 20px; padding: 18px 22px; border-radius: 12px; background: var(--emerald-soft); border: 1px solid rgba(16, 185, 129, 0.35); color: #d1fae5; font-size: 1.02rem; line-height: 1.5; }
+
+    .controls { position: fixed; bottom: 18px; left: 68px; right: 68px; display: flex; justify-content: space-between; align-items: center; z-index: 20; color: var(--muted); font-size: 0.9rem; }
+    .btn-group { display: flex; gap: 10px; }
+    button { background: #1e293b; color: var(--text); border: 1px solid #334155; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+    button:hover { background: #334155; }
+    .progress-bar { position: fixed; top: 0; left: 0; height: 4px; background: linear-gradient(90deg, var(--gold), var(--emerald)); transition: width 0.25s ease; z-index: 30; }
+
+    @media print {
+      body { overflow: visible; background: #070b14; }
+      .slide { position: relative; display: flex !important; opacity: 1 !important; page-break-after: always; min-height: 100vh; }
+      .controls, .progress-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="deck">
+    <section class="slide active">
+      <div class="badge">Problem Code: EN2-26 • Live Backend on Render</div>
+      <h1><span class="accent-gold">ROOFWISE</span> / SolarScope 3D</h1>
+      <p class="subtitle">
+        LiDAR + Satellite Rooftop Solar Potential &amp; Live PVGIS 5.3 ROI Engine. Hosted live on Render: <code>https://prime-vectors.onrender.com/docs</code>
+      </p>
+      <div class="grid-3" style="margin-top: 30px;">
+        <div class="card"><h3>Gemini 3.5 Flash Lite</h3><p>AI Vision detects usable roof %, obstacles (HVAC / water tank / parapet) &amp; shadow risk with auto-retry + fallback.</p></div>
+        <div class="card"><h3>EU PVGIS 5.3 Live API</h3><p>Coordinate-based solar irradiance (<code>1,449.5 kWh/kW/yr</code> in Jaipur) — zero static guesswork.</p></div>
+        <div class="card"><h3>JVVNL FinTech + CSV</h3><p>PM Surya Ghar (`₹78k`), 40% Accelerated Depreciation, 25-yr degradation + escalation &amp; CSV report.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="badge">01 • The Problem</div>
+      <h2>Homeowners &amp; Factories <span class="accent-gold">Guess</span> Before Installing Solar</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Why Guesswork Fails</h3>
+          <ul class="clean">
+            <li><strong>Misleading Roof Area:</strong> Water tanks, staircases &amp; parapets eat 25–40% of usable space.</li>
+            <li><strong>Unverified Solar Numbers:</strong> Static solar estimates ignore real site irradiance &amp; shadows.</li>
+            <li><strong>Oversizing Waste:</strong> Systems aren't sized to actual monthly electricity bills.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Smart Bill-Capped Answer</h3>
+          <div class="stat">4.4 kW (8 Panels)</div>
+          <p>For a ₹4,500/mo Vidyadhar Nagar home (120 m²), smart-sizing prevents oversizing waste and achieves a <strong>3.1-year payback</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="badge">02 • Core Tech Stack &amp; Architecture</div>
+      <h2>Live End-to-End Pipeline on <span class="accent-sky">Render FastAPI</span></h2>
+      <div class="arch-flow">
+        <div class="arch-node"><div class="pill">AI Vision</div><h3>Gemini 3.5 Flash Lite</h3><p>Usable %, obstacles &amp; shadow risk (auto-retry + safety fallback)</p></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node"><div class="pill">Solar API</div><h3>EU PVGIS 5.3</h3><p>Live satellite yield (1,449.5 kWh/kW/yr for Jaipur)</p></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node"><div class="pill">FinTech</div><h3>JVVNL + Tax Shield</h3><p>₹8 / ₹9.5 tariffs, PM Surya Ghar ₹78k &amp; 40% WDV AD</p></div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node"><div class="pill">Output</div><h3>25-Yr ROI &amp; CSV</h3><p>Payback years, CO₂ saved &amp; downloadable CSV report</p></div>
+      </div>
+      <div class="highlight-box"><strong>Live Swagger API Docs:</strong> <code>https://prime-vectors.onrender.com/docs</code></div>
+    </section>
+
+    <section class="slide">
+      <div class="badge">03 • Live Demo Sites (Jaipur)</div>
+      <h2>3 Pre-Loaded Jaipur Demo Sites <span class="accent-gold">(Zero Stage Lag)</span></h2>
+      <div class="grid-3">
+        <div class="card"><div class="pill">Residential</div><h3 style="margin-top:10px;">Vidyadhar Nagar Home</h3><p>120 m² • <strong>₹4,500/mo bill</strong> • <strong>4.4 kW</strong> (8 panels) • ₹78k Subsidy • <strong>3.1 Yrs Payback</strong></p></div>
+        <div class="card"><div class="pill">Institutional</div><h3 style="margin-top:10px;">Arya College, Kukas</h3><p>850 m² • <strong>₹1.5L/mo bill</strong> • <strong>130.35 kW</strong> (237 panels) • 40% AD Shield • <strong>2.8 Yrs Payback</strong></p></div>
+        <div class="card"><div class="pill">Commercial / Ind.</div><h3 style="margin-top:10px;">Sitapura Industrial Unit</h3><p>600 m² • <strong>₹95k/mo bill</strong> • <strong>82.5 kW</strong> (150 panels) • 40% AD Shield • <strong>2.8 Yrs Payback</strong></p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="badge">04 • Live Verified Numbers</div>
+      <h2>Verified Jaipur ROI: <span class="accent-emerald">PVGIS 5.3 Live Output</span></h2>
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>Vidyadhar Nagar Home</th><th>Sitapura Industrial Unit</th><th>Arya College, Kukas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>System Size (550W)</strong></td><td><strong>4.4 kW (8 panels)</strong></td><td>82.5 kW (150 panels)</td><td>130.35 kW (237 panels)</td></tr>
+          <tr><td><strong>Live PVGIS Yield</strong></td><td>1,449.5 kWh/kW/yr</td><td>1,449.5 kWh/kW/yr</td><td>1,449.5 kWh/kW/yr</td></tr>
+          <tr><td><strong>Installation Cost</strong></td><td>₹2,42,000</td><td>₹39,60,000</td><td>₹62,56,800</td></tr>
+          <tr><td><strong>Subsidy / 40% AD Shield</strong></td><td><span class="accent-emerald">₹78,000 Subsidy</span></td><td><span class="accent-gold">₹9,13,018 (5-Yr AD)</span></td><td><span class="accent-gold">₹14,42,568 (5-Yr AD)</span></td></tr>
+          <tr><td><strong>Net Cost</strong></td><td><strong>₹1,64,000</strong></td><td>₹30,46,982</td><td>₹48,14,232</td></tr>
+          <tr><td><strong>Payback &amp; 25-Yr Profit</strong></td><td><strong>3.1 Yrs • ₹15.75 Lakh</strong></td><td><strong>2.8 Yrs • ₹3.57 Cr</strong></td><td><strong>2.8 Yrs • ₹5.64 Cr</strong></td></tr>
+          <tr><td><strong>CO₂ Saved (25 Yrs)</strong></td><td>130.7 Tons</td><td>2,451.5 Tons</td><td>3,873.3 Tons</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="slide">
+      <div class="badge">05 • LiDAR Roadmap &amp; Business Model</div>
+      <h2>Honest Scope + <span class="accent-gold">B2B SaaS Scale</span></h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Future LiDAR DSM Upgrade</h3>
+          <p>Free residential LiDAR is scarce in India today—so our live MVP runs on <strong>Gemini Vision + EU PVGIS 5.3</strong>, while our backend is modular and <strong>.las DSM ready</strong> for ISRO / OpenTopography LiDAR.</p>
+        </div>
+        <div class="card">
+          <h3>B2B SaaS Monetization</h3>
+          <p><strong>₹4,999/mo</strong> subscription for Solar EPC installers (instant quotes + CSV reports) &amp; <strong>₹500–₹1,500</strong> per qualified installation lead.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <div id="slideCounter">Slide 1 / 6</div>
+    <div>Use ← / → Arrow Keys • Live API: https://prime-vectors.onrender.com/docs</div>
+    <div class="btn-group">
+      <button onclick="prevSlide()">← Prev</button>
+      <button onclick="nextSlide()">Next →</button>
+    </div>
+  </div>
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    let current = 0;
+    function showSlide(index) {
+      slides[current].classList.remove('active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      counter.textContent = `Slide ${current + 1} / ${slides.length}`;
+      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+    }
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    });
+    showSlide(0);
+  </script>
+</body>
+</html>

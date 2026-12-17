@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pydantic
+google-genai>=2.3.0
+python-dotenv
+python-multipart
+httpx

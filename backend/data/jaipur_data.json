@@ -1,0 +1,47 @@
+{
+  "tariff_rates_inr": {
+    "residential": 8.0,
+    "industrial": 9.5
+  },
+  "cost_per_kw_inr": {
+    "residential": 55000,
+    "industrial": 48000
+  },
+  "solar_yield_kwh_per_kw_year": 1500,
+  "panel_watt_w": 550,
+  "panel_area_with_spacing_sqm": 2.6,
+  "degradation_rate": 0.005,
+  "tariff_escalation_rate": 0.03,
+  "default_tax_rate": 0.25,
+  "accelerated_depreciation_rate": 0.40,
+  "co2_kg_per_kwh": 0.82,
+  "locations": [
+    {
+      "id": "home-vdn",
+      "name": "Vidyadhar Nagar Home",
+      "building_type": "residential",
+      "lat": 26.9612,
+      "lng": 75.7788,
+      "area_sqm": 120,
+      "monthly_bill_inr": 4500
+    },
+    {
+      "id": "campus-kukas",
+      "name": "Arya College Campus (Kukas)",
+      "building_type": "industrial",
+      "lat": 27.0289,
+      "lng": 75.8938,
+      "area_sqm": 850,
+      "monthly_bill_inr": 150000
+    },
+    {
+      "id": "factory-sitapura",
+      "name": "Sitapura Industrial Unit",
+      "building_type": "industrial",
+      "lat": 26.7824,
+      "lng": 75.8266,
+      "area_sqm": 600,
+      "monthly_bill_inr": 95000
+    }
+  ]
+}

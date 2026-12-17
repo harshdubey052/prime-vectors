@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROOFWISE (EN2-26) — Live Backend Verified Pitch Deck</title>
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0b1120;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background: linear-gradient(145deg, #f8fafc 0%, #eef4fb 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 40px 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .slide.dark {
+      background: radial-gradient(circle at top right, #162447 0%, #090f1e 65%);
+      color: #f8fafc;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .slide.dark .pill {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .brand {
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .slide.dark .brand {
+      color: #94a3b8;
+    }
+
+    h1 {
+      font-size: 52px;
+      font-weight: 850;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 33px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .slide.dark h2 {
+      color: #f8fafc;
+    }
+
+    .lead {
+      font-size: 17.5px;
+      color: #475569;
+      line-height: 1.45;
+      max-width: 960px;
+    }
+
+    .slide.dark .lead {
+      color: #cbd5e1;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 26px;
+      align-items: center;
+      flex: 1;
+      margin-top: 8px;
+    }
+
+    .split-even {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: stretch;
+      flex: 1;
+      margin-top: 8px;
+    }
+
+    .cards-col {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #dbe4f0;
+      border-radius: 16px;
+      padding: 16px 19px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+
+    .slide.dark .card {
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid #26354d;
+      color: #e2e8f0;
+    }
+
+    .card h3 {
+      font-size: 17.5px;
+      font-weight: 750;
+      margin-bottom: 5px;
+      color: #0f172a;
+    }
+
+    .slide.dark .card h3 {
+      color: #f8fafc;
+    }
+
+    .card p, .card li {
+      font-size: 14px;
+      line-height: 1.46;
+      color: #475569;
+    }
+
+    .slide.dark .card p, .slide.dark .card li {
+      color: #cbd5e1;
+    }
+
+    .diagram-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+
+    .slide.dark .diagram-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid #334155;
+    }
+
+    .diagram-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #0284c7;
+      margin-bottom: 8px;
+      align-self: flex-start;
+    }
+
+    .slide.dark .diagram-title {
+      color: #38bdf8;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-tile {
+      background: #ffffff;
+      border: 1px solid #dbe4f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stat-tile .val {
+      font-size: 24px;
+      font-weight: 850;
+      color: #0f172a;
+    }
+
+    .stat-tile .lbl {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .slide.dark .footer {
+      color: #94a3b8;
+      border-top-color: rgba(148, 163, 184, 0.18);
+    }
+
+    pre.code-snippet {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.44;
+      overflow: hidden;
+      border: 1px solid #334155;
+      width: 100%;
+    }
+
+    @media screen {
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        padding: 24px 0;
+      }
+      .slide {
+        border-radius: 14px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: TITLE -->
+  <section class="slide dark">
+    <div class="topbar">
+      <div class="pill">HACKATHON PROBLEM • EN2-26 • LIVE BACKEND ON RENDER</div>
+      <div class="brand">3D GEOSPATIAL × FINTECH × CLEAN ENERGY • 2026</div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:16px; justify-content:center; flex:1;">
+      <div>
+        <h1 style="color:#fbbf24;">ROOFWISE <span style="color:#f8fafc; font-weight:700; font-size:36px;">(SolarScope 3D)</span></h1>
+        <p style="font-size:23px; font-weight:700; color:#e2e8f0; margin-top:8px;">LiDAR + Satellite Rooftop Solar Potential &amp; Live PVGIS ROI Engine</p>
+        <p class="lead" style="margin-top:8px;">Powered by Gemini 3.5 Flash Lite Vision, European Commission PVGIS 5.3 Live Irradiance, and FastAPI on Render (<strong>prime-vectors.onrender.com/docs</strong>).</p>
+      </div>
+
+      <!-- Visual System Concept Diagram -->
+      <div class="diagram-box" style="padding:20px 24px; height:auto;">
+        <div class="diagram-title">Live Production Architecture at a Glance</div>
+        <svg viewBox="0 0 1120 200" width="100%" height="190">
+          <defs>
+            <marker id="arrowGold" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#fbbf24" />
+            </marker>
+            <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#10b981" />
+            </marker>
+          </defs>
+
+          <!-- Box 1 -->
+          <rect x="10" y="25" width="230" height="145" rx="16" fill="#111c33" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="125" y="58" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="800">1. GEMINI 3.5 FLASH LITE</text>
+          <text x="125" y="90" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700">AI Roof Vision</text>
+          <text x="125" y="116" text-anchor="middle" fill="#94a3b8" font-size="12.5">Usable %, HVAC/water</text>
+          <text x="125" y="136" text-anchor="middle" fill="#94a3b8" font-size="12.5">tanks &amp; shadow risk</text>
+
+          <path d="M 250 97 L 290 97" stroke="#fbbf24" stroke-width="4" marker-end="url(#arrowGold)"/>
+
+          <!-- Box 2 -->
+          <rect x="300" y="25" width="230" height="145" rx="16" fill="#111c33" stroke="#fbbf24" stroke-width="2.5"/>
+          <text x="415" y="58" text-anchor="middle" fill="#fbbf24" font-size="13.5" font-weight="800">2. LIVE PVGIS 5.3 API</text>
+          <text x="415" y="90" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700">Solar Irradiance</text>
+          <text x="415" y="116" text-anchor="middle" fill="#94a3b8" font-size="12.5">1,449.5 kWh/kW/yr live</text>
+          <text x="415" y="136" text-anchor="middle" fill="#94a3b8" font-size="12.5">satellite yield (no guess)</text>
+
+          <path d="M 540 97 L 580 97" stroke="#fbbf24" stroke-width="4" marker-end="url(#arrowGold)"/>
+
+          <!-- Box 3 -->
+          <rect x="590" y="25" width="230" height="145" rx="16" fill="#111c33" stroke="#10b981" stroke-width="2.5"/>
+          <text x="705" y="58" text-anchor="middle" fill="#10b981" font-size="13.5" font-weight="800">3. FASTAPI FINTECH</text>
+          <text x="705" y="90" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700">JVVNL + Tax Shield</text>
+          <text x="705" y="116" text-anchor="middle" fill="#94a3b8" font-size="12.5">PM Surya Ghar (₹78k)</text>
+          <text x="705" y="136" text-anchor="middle" fill="#94a3b8" font-size="12.5">&amp; 40% WDV Accelerated Dep.</text>
+
+          <path d="M 830 97 L 870 97" stroke="#10b981" stroke-width="4" marker-end="url(#arrowGreen)"/>
+
+          <!-- Box 4 -->
+          <rect x="880" y="25" width="230" height="145" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/>
+          <text x="995" y="58" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="800">4. VERIFIED OUTPUT</text>
+          <text x="995" y="90" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="800">3.1 Yr Payback</text>
+          <text x="995" y="116" text-anchor="middle" fill="#d1fae5" font-size="12.5">4.4 kW (8 panels) • CSV</text>
+          <text x="995" y="136" text-anchor="middle" fill="#d1fae5" font-size="12.5">&amp; ₹15.75L 25-Yr Profit</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>ROOFWISE • Live API: https://prime-vectors.onrender.com/docs</span>
+      <span>Slide 1 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="pill">01 • THE PROBLEM</div>
+      <div class="brand">ROOFWISE • EN2-26</div>
+    </div>
+    <h2>Solar decisions start with guesswork</h2>
+    <p class="lead">Homeowners and factory owners guess kW capacity without accounting for obstacles, shadows, bill-matched sizing, or DISCOM tariffs.</p>
+
+    <div class="split">
+      <div class="cards-col">
+        <div class="card" style="border-left: 5px solid #d97706;">
+          <h3>1. Roof area is misleading</h3>
+          <p>Water tanks, mumty staircases, and parapet walls take away <strong>25–40%</strong> of flat roof space.</p>
+        </div>
+        <div class="card" style="border-left: 5px solid #15803d;">
+          <h3>2. Static solar guesses fail</h3>
+          <p>Nearby shadows and unverified irradiance numbers distort real kWh generation and payback.</p>
+        </div>
+        <div class="card" style="border-left: 5px solid #dc2626;">
+          <h3>3. ROI &amp; bill sizing are confusing</h3>
+          <p>Without matching system kW to monthly electricity bills (JVVNL ₹8–₹9.5/kWh), buyers waste CapEx.</p>
+        </div>
+      </div>
+
+      <!-- Visual Problem Comparison Diagram -->
+      <div class="diagram-box">
+        <div class="diagram-title">Visual Diagram: Guesswork Sizing vs. RoofWise Smart Sizing</div>
+        <svg viewBox="0 0 600 390" width="100%" height="360">
+          <!-- Left: Guesswork Roof -->
+          <text x="145" y="25" text-anchor="middle" fill="#dc2626" font-size="15" font-weight="800">❌ GUESSWORK (Blind Estimate)</text>
+          <rect x="30" y="40" width="230" height="230" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2.5"/>
+          <rect x="45" y="55" width="200" height="200" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-dasharray="6,4"/>
+          <text x="145" y="140" text-anchor="middle" fill="#1e3a8a" font-size="16" font-weight="800">120 m² Flat Roof</text>
+          <text x="145" y="166" text-anchor="middle" fill="#1e40af" font-size="13">"Ignore tank &amp; bill —</text>
+          <text x="145" y="185" text-anchor="middle" fill="#1e40af" font-size="13">oversize system!"</text>
+          <rect x="35" y="285" width="220" height="75" rx="10" fill="#fee2e2" stroke="#fca5a5"/>
+          <text x="145" y="314" text-anchor="middle" fill="#991b1b" font-size="13.5" font-weight="800">Result: Financial Loss</text>
+          <text x="145" y="335" text-anchor="middle" fill="#b91c1c" font-size="12.5">Shading loss + wasted CapEx</text>
+          <text x="145" y="351" text-anchor="middle" fill="#b91c1c" font-size="12.5">with unverified yield</text>
+
+          <circle cx="300" cy="155" r="22" fill="#0f172a"/>
+          <text x="300" y="160" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">VS</text>
+
+          <!-- Right: Real Roof -->
+          <text x="455" y="25" text-anchor="middle" fill="#15803d" font-size="15" font-weight="800">✓ ROOFWISE (Smart-Sized)</text>
+          <rect x="340" y="40" width="230" height="230" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+          <polygon points="340,40 430,40 340,210" fill="rgba(100,116,139,0.45)"/>
+          <text x="378" y="102" fill="#1e293b" font-size="11.5" font-weight="800" transform="rotate(-35 378 102)">SHADOW</text>
+          <circle cx="515" cy="95" r="28" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+          <text x="515" y="99" text-anchor="middle" fill="#854d0e" font-size="11" font-weight="800">Tank</text>
+          <rect x="485" y="185" width="70" height="65" rx="6" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+          <text x="520" y="221" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="800">HVAC</text>
+          <rect x="390" y="145" width="82" height="105" rx="6" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+          <text x="431" y="188" text-anchor="middle" fill="#14532d" font-size="12" font-weight="800">4.4 kW</text>
+          <text x="431" y="206" text-anchor="middle" fill="#14532d" font-size="11.5" font-weight="700">8 Panels</text>
+
+          <rect x="345" y="285" width="220" height="75" rx="10" fill="#dcfce7" stroke="#86efac"/>
+          <text x="455" y="314" text-anchor="middle" fill="#166534" font-size="13.5" font-weight="800">Bill-Matched + PVGIS 5.3</text>
+          <text x="455" y="335" text-anchor="middle" fill="#15803d" font-size="12.5">₹4,500/mo bill → 4.4 kW</text>
+          <text x="455" y="351" text-anchor="middle" fill="#15803d" font-size="12.5">→ 3.1 Yrs Verified Payback</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>ROOFWISE • Problem Code EN2-26</span>
+      <span>Slide 2 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: OUR SOLUTION -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="pill">02 • OUR SOLUTION &amp; CORE TECH STACK</div>
+      <div class="brand">ROOFWISE • EN2-26</div>
+    </div>
+    <h2>One address. Live AI + Satellite + FinTech answer.</h2>
+    <p class="lead">Built with Gemini 3.5 Flash Lite Vision, European Commission PVGIS 5.3 live irradiance, and FastAPI hosted live on Render.</p>
+
+    <div class="diagram-box" style="margin-top:14px; padding:22px;">
+      <div class="diagram-title">5-Stage Live Pipeline Diagram (End-to-End Deployed Architecture)</div>
+      <svg viewBox="0 0 1120 350" width="100%" height="340">
+        <defs>
+          <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#0284c7" />
+          </marker>
+        </defs>
+
+        <!-- Step 1 -->
+        <rect x="10" y="30" width="190" height="220" rx="18" fill="#0f172a"/>
+        <circle cx="105" cy="82" r="26" fill="#0284c7"/>
+        <text x="105" y="88" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">1</text>
+        <text x="105" y="135" text-anchor="middle" fill="#38bdf8" font-size="14.5" font-weight="800">INPUT</text>
+        <text x="105" y="162" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Site + Bill (₹)</text>
+        <text x="105" y="188" text-anchor="middle" fill="#94a3b8" font-size="12">3 Jaipur presets or</text>
+        <text x="105" y="206" text-anchor="middle" fill="#94a3b8" font-size="12">rooftop image upload</text>
+
+        <path d="M 205 140 L 235 140" stroke="#0284c7" stroke-width="4" marker-end="url(#arrowBlue)"/>
+
+        <!-- Step 2 -->
+        <rect x="240" y="30" width="190" height="220" rx="18" fill="#0f172a"/>
+        <circle cx="335" cy="82" r="26" fill="#16a34a"/>
+        <text x="335" y="88" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">2</text>
+        <text x="335" y="135" text-anchor="middle" fill="#4ade80" font-size="14.5" font-weight="800">AI VISION</text>
+        <text x="335" y="162" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">Gemini 3.5 Flash Lite</text>
+        <text x="335" y="188" text-anchor="middle" fill="#94a3b8" font-size="12">Usable %, obstacles</text>
+        <text x="335" y="206" text-anchor="middle" fill="#94a3b8" font-size="12">&amp; shadow risk + retry</text>
+
+        <path d="M 435 140 L 465 140" stroke="#0284c7" stroke-width="4" marker-end="url(#arrowBlue)"/>
+
+        <!-- Step 3 -->
+        <rect x="470" y="30" width="190" height="220" rx="18" fill="#0f172a"/>
+        <circle cx="565" cy="82" r="26" fill="#d97706"/>
+        <text x="565" y="88" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">3</text>
+        <text x="565" y="135" text-anchor="middle" fill="#fbbf24" font-size="14.5" font-weight="800">IRRADIANCE</text>
+        <text x="565" y="162" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">EU PVGIS 5.3 API</text>
+        <text x="565" y="188" text-anchor="middle" fill="#94a3b8" font-size="12">Live lat/lng yield:</text>
+        <text x="565" y="206" text-anchor="middle" fill="#94a3b8" font-size="12">1,449.5 kWh/kW/yr</text>
+
+        <path d="M 665 140 L 695 140" stroke="#0284c7" stroke-width="4" marker-end="url(#arrowBlue)"/>
+
+        <!-- Step 4 -->
+        <rect x="700" y="30" width="190" height="220" rx="18" fill="#0f172a"/>
+        <circle cx="795" cy="82" r="26" fill="#0d9488"/>
+        <text x="795" y="88" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">4</text>
+        <text x="795" y="135" text-anchor="middle" fill="#2dd4bf" font-size="14.5" font-weight="800">SMART SIZING</text>
+        <text x="795" y="162" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Bill-Capped Panels</text>
+        <text x="795" y="188" text-anchor="middle" fill="#94a3b8" font-size="12">550W panels (2.6 m²)</text>
+        <text x="795" y="206" text-anchor="middle" fill="#94a3b8" font-size="12">sized to roof &amp; bill</text>
+
+        <path d="M 895 140 L 925 140" stroke="#0284c7" stroke-width="4" marker-end="url(#arrowBlue)"/>
+
+        <!-- Step 5 -->
+        <rect x="930" y="30" width="180" height="220" rx="18" fill="#064e3b" stroke="#10b981" stroke-width="3"/>
+        <circle cx="1020" cy="82" r="26" fill="#10b981"/>
+        <text x="1020" y="88" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">5</text>
+        <text x="1020" y="135" text-anchor="middle" fill="#6ee7b7" font-size="14.5" font-weight="800">FINANCE &amp; CSV</text>
+        <text x="1020" y="162" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">25-Yr ROI Report</text>
+        <text x="1020" y="188" text-anchor="middle" fill="#d1fae5" font-size="12">JVVNL, PM Surya Ghar,</text>
+        <text x="1020" y="206" text-anchor="middle" fill="#d1fae5" font-size="12">40% AD + CSV Export</text>
+
+        <!-- Bottom Summary Bar -->
+        <rect x="10" y="275" width="1100" height="58" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <text x="560" y="310" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="700">
+          🚀 Live Backend Hosted on Render: https://prime-vectors.onrender.com/docs  |  📊 100% Live PVGIS 5.3 + Gemini Vision
+        </text>
+      </svg>
+    </div>
+
+    <div class="footer">
+      <span>ROOFWISE • Problem Code EN2-26</span>
+      <span>Slide 3 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: GEOSPATIAL INTELLIGENCE -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="pill">03 • GEOSPATIAL &amp; AI VISION INTELLIGENCE</div>
+      <div class="brand">ROOFWISE • GEMINI 3.5 FLASH LITE</div>
+    </div>
+    <h2>From flat imagery to a shade-aware 3D roof</h2>
+    <p class="lead">Gemini 3.5 Flash Lite (with auto-retry &amp; safety fallback) inspects rooftop photos to detect usable %, obstacles, and shadow risk.</p>
+
+    <div class="split">
+      <div class="cards-col">
+        <div class="card">
+          <h3>📐 Roof Planes &amp; Parapet Setbacks</h3>
+          <p>Detects usable roof boundary &amp; leaves safety margin along parapet edges.</p>
+        </div>
+        <div class="card">
+          <h3>🚧 Obstacles &amp; Safe Walkways</h3>
+          <p>Flags water tanks, HVAC units, skylights, and reserves maintenance paths.</p>
+        </div>
+        <div class="card">
+          <h3>☀️ Shadow Risk + Bill-Matched Sizing</h3>
+          <p>Adjusts usable % (e.g. 78%) and caps 550W panels to match monthly electricity bill.</p>
+        </div>
+      </div>
+
+      <!-- Annotated Rooftop Blueprint Diagram -->
+      <div class="diagram-box">
+        <div class="diagram-title">Annotated Rooftop Segmentation Blueprint (AI Vision + Shadow Mask)</div>
+        <svg viewBox="0 0 600 410" width="100%" height="380">
+          <rect x="40" y="30" width="520" height="310" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>
+          <text x="300" y="50" text-anchor="middle" fill="#334155" font-size="12" font-weight="800">PARAPET SETBACK ZONE (EXCLUDED SAFETY MARGIN)</text>
+
+          <rect x="65" y="62" width="470" height="252" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-dasharray="5,4"/>
+
+          <!-- Shadow Cone -->
+          <polygon points="65,62 195,62 145,314 65,314" fill="rgba(71, 85, 105, 0.42)"/>
+          <text x="122" y="190" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800" transform="rotate(-90 122 190)">SHADOW RISK (EXCLUDED)</text>
+
+          <!-- Water Tank Obstacle -->
+          <circle cx="465" cy="115" r="36" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>
+          <text x="465" y="112" text-anchor="middle" fill="#713f12" font-size="12" font-weight="800">WATER</text>
+          <text x="465" y="128" text-anchor="middle" fill="#713f12" font-size="12" font-weight="800">TANK</text>
+
+          <!-- HVAC / Stairs Obstacle -->
+          <rect x="415" y="235" width="95" height="60" rx="8" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/>
+          <text x="462" y="263" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="800">HVAC /</text>
+          <text x="462" y="279" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="800">PARAPET</text>
+
+          <!-- Safe Maintenance Walkway -->
+          <rect x="200" y="182" width="195" height="24" rx="4" fill="#cbd5e1"/>
+          <text x="297" y="198" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="800">SAFE ACCESS WALKWAY</text>
+
+          <!-- Optimal 550W Solar Panel Arrays (8 panels = 4.4 kW!) -->
+          <g fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5">
+            <rect x="205" y="82" width="42" height="82" rx="4"/>
+            <rect x="253" y="82" width="42" height="82" rx="4"/>
+            <rect x="301" y="82" width="42" height="82" rx="4"/>
+            <rect x="349" y="82" width="42" height="82" rx="4"/>
+
+            <rect x="205" y="218" width="42" height="82" rx="4"/>
+            <rect x="253" y="218" width="42" height="82" rx="4"/>
+            <rect x="301" y="218" width="42" height="82" rx="4"/>
+            <rect x="349" y="218" width="42" height="82" rx="4"/>
+          </g>
+          <rect x="216" y="111" width="164" height="24" rx="6" fill="#0c4a6e"/>
+          <text x="298" y="127" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">4 × 550W (2.2 kW)</text>
+          <rect x="216" y="247" width="164" height="24" rx="6" fill="#0c4a6e"/>
+          <text x="298" y="263" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">4 × 550W (2.2 kW)</text>
+
+          <!-- Legend -->
+          <rect x="40" y="355" width="520" height="42" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <rect x="55" y="369" width="14" height="14" rx="3" fill="#0284c7"/>
+          <text x="75" y="381" fill="#0f172a" font-size="12" font-weight="700">8 Panels = 4.4 kW (2.6 m²/ea)</text>
+          <rect x="258" y="369" width="14" height="14" rx="3" fill="#fde047" stroke="#ca8a04"/>
+          <text x="278" y="381" fill="#0f172a" font-size="12" font-weight="700">Obstacles</text>
+          <rect x="360" y="369" width="14" height="14" rx="3" fill="rgba(71,85,105,0.45)"/>
+          <text x="380" y="381" fill="#0f172a" font-size="12" font-weight="700">Shadow</text>
+          <rect x="448" y="369" width="14" height="14" rx="3" fill="#cbd5e1"/>
+          <text x="468" y="381" fill="#0f172a" font-size="12" font-weight="700">Walkway</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>ROOFWISE • Problem Code EN2-26</span>
+      <span>Slide 4 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: LIVE VERIFIED EXAMPLE OUTPUT & ROI -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="pill">04 • LIVE VERIFIED DEMO OUTPUT &amp; ROI</div>
+      <div class="brand">PVGIS 5.3 LIVE API • JVVNL JAIPUR</div>
+    </div>
+    <h2>Live Verified Demo: Vidyadhar Nagar Home vs Sitapura</h2>
+    <p class="lead">Live PVGIS 5.3 solar yield (<strong>1,449.5 kWh/kW/yr</strong>) + JVVNL tariffs (₹8 / ₹9.5) + 25-year degradation &amp; tariff escalation.</p>
+
+    <div class="split">
+      <div class="cards-col">
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <div class="val" style="color:#0284c7;">4.4 kW</div>
+            <div class="lbl">8 Panels (Smart-Sized)</div>
+          </div>
+          <div class="stat-tile">
+            <div class="val" style="color:#16a34a;">₹78,000</div>
+            <div class="lbl">PM Surya Ghar Subsidy</div>
+          </div>
+          <div class="stat-tile">
+            <div class="val" style="color:#d97706;">3.1 Yrs</div>
+            <div class="lbl">Verified Payback</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🏠 Vidyadhar Nagar Home (120 m², ₹4,500/mo bill)</h3>
+          <p>Install Cost: <strong>₹2,42,000</strong> − Subsidy <strong>₹78,000</strong> = Net <strong>₹1,64,000</strong>.<br/>
+          25-Yr Net Profit: <strong>₹15.75 Lakh</strong> (₹15,75,426) • CO₂ Saved: <strong>130.7 Tons</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>🏭 Sitapura Industrial Unit (600 m², ₹95,000/mo bill)</h3>
+          <p><strong>82.5 kW</strong> (150 panels) • Install: <strong>₹39.60L</strong> − 5-Yr 40% AD Tax Shield <strong>₹9.13L</strong> = Net <strong>₹30.47L</strong> → <strong>2.8 Yrs Payback</strong> • 25-Yr Profit: <strong>₹3.57 Cr</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Visual Cashflow / Payback Comparison Diagram -->
+      <div class="diagram-box">
+        <div class="diagram-title">Live Backend Payback Comparison &amp; 25-Yr Cashflow Curve</div>
+        <svg viewBox="0 0 600 380" width="100%" height="360">
+          <text x="25" y="28" fill="#0f172a" font-size="14" font-weight="800">Payback Period Comparison (Live PVGIS 5.3 = 1,449.5 kWh/kW/yr)</text>
+
+          <line x1="175" y1="50" x2="175" y2="175" stroke="#cbd5e1" stroke-width="2"/>
+          <line x1="265" y1="50" x2="265" y2="175" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+          <line x1="355" y1="50" x2="355" y2="175" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+          <line x1="445" y1="50" x2="445" y2="175" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+
+          <!-- Arya College (2.8 yrs) -->
+          <text x="165" y="78" text-anchor="end" fill="#0f172a" font-size="12.5" font-weight="700">Arya College (130.4 kW)</text>
+          <rect x="175" y="60" width="145" height="26" rx="6" fill="#0284c7"/>
+          <text x="328" y="78" fill="#075985" font-size="12.5" font-weight="800">2.8 yrs (40% AD Shield)</text>
+
+          <!-- Sitapura Industrial (2.8 yrs) -->
+          <text x="165" y="116" text-anchor="end" fill="#0f172a" font-size="12.5" font-weight="700">Sitapura Unit (82.5 kW)</text>
+          <rect x="175" y="98" width="145" height="26" rx="6" fill="#10b981"/>
+          <text x="328" y="116" fill="#065f46" font-size="12.5" font-weight="800">2.8 yrs (₹9.13L Tax Shield)</text>
+
+          <!-- Vidyadhar Nagar (3.1 yrs) -->
+          <text x="165" y="154" text-anchor="end" fill="#0f172a" font-size="12.5" font-weight="700">Vidyadhar Home (4.4 kW)</text>
+          <rect x="175" y="136" width="162" height="26" rx="6" fill="#f59e0b"/>
+          <text x="345" y="154" fill="#92400e" font-size="12.5" font-weight="800">3.1 yrs (₹78k Subsidy)</text>
+
+          <!-- Break-Even Curve Section -->
+          <text x="25" y="210" fill="#0f172a" font-size="14" font-weight="800">25-Year Net Cashflow Curve (Vidyadhar Nagar Home — 4.4 kW)</text>
+          <line x1="65" y1="225" x2="65" y2="345" stroke="#475569" stroke-width="2"/>
+          <line x1="65" y1="305" x2="565" y2="305" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <text x="58" y="309" text-anchor="end" fill="#475569" font-size="11" font-weight="700">₹0</text>
+          <text x="58" y="342" text-anchor="end" fill="#dc2626" font-size="11" font-weight="700">-₹1.64L</text>
+          <text x="58" y="235" text-anchor="end" fill="#15803d" font-size="11" font-weight="700">+₹15.75L</text>
+
+          <polyline points="65,338 132,305 230,285 360,258 550,232" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="132" cy="305" r="7" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+          <text x="122" y="274" fill="#b45309" font-size="12" font-weight="800">Break-Even (3.1 Yrs)</text>
+          <circle cx="550" cy="232" r="7" fill="#16a34a" stroke="#0f172a" stroke-width="2"/>
+          <text x="415" y="264" fill="#15803d" font-size="12" font-weight="800">Yr 25: +₹15.75L (130.7t CO₂)</text>
+
+          <text x="65" y="362" fill="#64748b" font-size="11">Year 0</text>
+          <text x="125" y="362" fill="#64748b" font-size="11">Yr 3.1</text>
+          <text x="300" y="362" fill="#64748b" font-size="11">Yr 12</text>
+          <text x="530" y="362" fill="#64748b" font-size="11">Yr 25</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>ROOFWISE • Live Output Verified at https://prime-vectors.onrender.com/docs</span>
+      <span>Slide 5 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: MAPPING & DATA FUSION -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="pill">05 • MAPPING, IRRADIANCE &amp; LIDAR UPGRADE</div>
+      <div class="brand">ROOFWISE • EN2-26</div>
+    </div>
+    <h2>Live PVGIS Satellite + AI Vision + LiDAR Ready</h2>
+    <p class="lead">Every estimate uses live European Commission PVGIS 5.3 irradiance today, while remaining modular for ISRO / OpenTopography LiDAR DSM.</p>
+
+    <div class="split">
+      <div class="cards-col">
+        <div class="card">
+          <h3>🛰️ Live Coordinate Irradiance (PVGIS 5.3)</h3>
+          <p>Fetches real satellite solar yield (<strong>1,449.5 kWh/kW/yr</strong> in Jaipur) instead of static guesses.</p>
+        </div>
+        <div class="card">
+          <h3>🤖 Gemini 3.5 Flash Lite Obstacle Mask</h3>
+          <p>Detects HVAC, water tanks, parapets &amp; shadow risk with built-in auto-retry &amp; safety fallback.</p>
+        </div>
+        <div class="card">
+          <h3>📡 Production LiDAR (.las DSM) Plug-in</h3>
+          <p>India lacks free residential LiDAR today; our pipeline is <strong>.las DSM ready</strong> for ISRO / drone point clouds.</p>
+        </div>
+      </div>
+
+      <!-- Layered Data Fusion Architecture Diagram -->
+      <div class="diagram-box">
+        <div class="diagram-title">Data Fusion Architecture Diagram (Live MVP + LiDAR Plug-in Path)</div>
+        <svg viewBox="0 0 600 390" width="100%" height="370">
+          <defs>
+            <marker id="arrowDark" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#334155" />
+            </marker>
+          </defs>
+
+          <rect x="25" y="25" width="170" height="82" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="110" y="55" text-anchor="middle" fill="#0369a1" font-size="13.5" font-weight="800">EU PVGIS 5.3 API</text>
+          <text x="110" y="76" text-anchor="middle" fill="#0c4a6e" font-size="12">1,449.5 kWh/kW/yr</text>
+          <text x="110" y="93" text-anchor="middle" fill="#0c4a6e" font-size="11.5">(Live Coordinate Yield)</text>
+
+          <rect x="215" y="25" width="170" height="82" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="300" y="55" text-anchor="middle" fill="#b45309" font-size="13" font-weight="800">Gemini 3.5 Flash Lite</text>
+          <text x="300" y="76" text-anchor="middle" fill="#78350f" font-size="12">Tanks, HVAC &amp; Shadow</text>
+          <text x="300" y="93" text-anchor="middle" fill="#78350f" font-size="11.5">(Auto-Retry + Fallback)</text>
+
+          <rect x="405" y="25" width="170" height="82" rx="12" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="490" y="55" text-anchor="middle" fill="#6d28d9" font-size="13.5" font-weight="800">LiDAR / .las DSM</text>
+          <text x="490" y="76" text-anchor="middle" fill="#4c1d95" font-size="12">ISRO / OpenTopography</text>
+          <text x="490" y="93" text-anchor="middle" fill="#4c1d95" font-size="11.5">(Production Plug-in)</text>
+
+          <path d="M 110 110 L 235 162" stroke="#334155" stroke-width="2.5" marker-end="url(#arrowDark)"/>
+          <path d="M 300 110 L 300 158" stroke="#334155" stroke-width="2.5" marker-end="url(#arrowDark)"/>
+          <path d="M 490 110 L 365 162" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arrowDark)"/>
+
+          <rect x="105" y="165" width="390" height="82" rx="16" fill="#0f172a"/>
+          <text x="300" y="198" text-anchor="middle" fill="#38bdf8" font-size="15.5" font-weight="800">FASTAPI FINTECH &amp; SIZING ENGINE</text>
+          <text x="300" y="222" text-anchor="middle" fill="#e2e8f0" font-size="12.5">Bill-Capped Sizing • JVVNL Tariffs • 0.5% Deg. • 3% Escalation</text>
+
+          <path d="M 300 250 L 300 284" stroke="#334155" stroke-width="3" marker-end="url(#arrowDark)"/>
+
+          <rect x="45" y="290" width="245" height="80" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="167" y="320" text-anchor="middle" fill="#166534" font-size="14" font-weight="800">25-Year Cashflow Model</text>
+          <text x="167" y="342" text-anchor="middle" fill="#15803d" font-size="12">PM Surya Ghar ₹78k Cap</text>
+          <text x="167" y="359" text-anchor="middle" fill="#15803d" font-size="12">40% WDV Accelerated Dep.</text>
+
+          <rect x="310" y="290" width="245" height="80" rx="12" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+          <text x="432" y="320" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="800">Downloadable CSV &amp; API</text>
+          <text x="432" y="342" text-anchor="middle" fill="#ffffff" font-size="12">Swagger Live on Render</text>
+          <text x="432" y="359" text-anchor="middle" fill="#ffffff" font-size="12">130.7t CO₂ &amp; Net Profit</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>ROOFWISE • Problem Code EN2-26</span>
+      <span>Slide 6 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: CODE & IMPLEMENTATION (1/2) -->
+  <section class="slide dark">
+    <div class="topbar">
+      <div class="pill">06 • CODE &amp; IMPLEMENTATION (1/2)</div>
+      <div class="brand">LIVE BACKEND • PRIME-VECTORS.ONRENDER.COM/DOCS</div>
+    </div>
+    <h2>Live FastAPI Backend &amp; FinTech Engine</h2>
+    <p class="lead">Deployed live on Render with <strong>jaipur_data.json</strong>, live PVGIS 5.3 API integration, Gemini 3.5 Flash Lite vision, and CSV report export.</p>
+
+    <div class="split-even">
+      <div class="diagram-box" style="padding:18px;">
+        <div class="diagram-title">Live Backend Architecture Flow Diagram</div>
+        <svg viewBox="0 0 540 330" width="100%" height="320">
+          <defs>
+            <marker id="arrowCyan" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#38bdf8" />
+            </marker>
+          </defs>
+          <rect x="20" y="20" width="220" height="72" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+          <text x="130" y="50" text-anchor="middle" fill="#fbbf24" font-size="13.5" font-weight="800">Gemini 3.5 Flash Lite</text>
+          <text x="130" y="72" text-anchor="middle" fill="#cbd5e1" font-size="11.5">vision.py (auto-retry + fallback)</text>
+
+          <rect x="300" y="20" width="220" height="72" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="410" y="50" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="800">EU PVGIS 5.3 + Jaipur DB</text>
+          <text x="410" y="72" text-anchor="middle" fill="#cbd5e1" font-size="11.5">1,449.5 kWh/kW/yr • ₹8/₹9.5/kWh</text>
+
+          <path d="M 130 95 L 245 145" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+          <path d="M 410 95 L 295 145" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+
+          <rect x="85" y="150" width="370" height="74" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/>
+          <text x="270" y="182" text-anchor="middle" fill="#10b981" font-size="14.5" font-weight="800">FastAPI on Render (roi_engine.py)</text>
+          <text x="270" y="204" text-anchor="middle" fill="#e2e8f0" font-size="12">Bill-Capped Sizing • PM Surya Ghar • 40% WDV AD</text>
+
+          <path d="M 270 227 L 270 256" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+
+          <rect x="30" y="262" width="480" height="56" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+          <text x="270" y="287" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">Live Output: 4.4 kW • ₹1.64L Net • 3.1 Yrs • ₹15.75L Profit</text>
+          <text x="270" y="305" text-anchor="middle" fill="#a7f3d0" font-size="12">130.7 Tons CO₂ Saved + Downloadable CSV Report</text>
+        </svg>
+      </div>
+
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h3>Verified Live Backend Logic (roi_engine.py)</h3>
+          <pre class="code-snippet"># Smart Bill-Capped Sizing + 550W Panel Count
+demand_kw = (monthly_bill_inr * 12) / tariff / annual_yield
+panel_count = max(1, min(roof_panel_limit, bill_panel_limit))
+capacity_kw = round(panel_count * 0.55, 2)  # 4.4 kW (8 panels)
+
+# PM Surya Ghar Subsidy vs 5-Yr 40% WDV Accelerated Dep.
+subsidy_inr = calculate_residential_subsidy(capacity_kw)  # ₹78k
+ad_schedule_5yr = calculate_wdv_ad_schedule(installation_cost)</pre>
+        </div>
+        <div style="background:#111c33; border:1px solid #334155; border-radius:10px; padding:12px 14px; margin-top:12px;">
+          <p style="font-size:13px; color:#6ee7b7; font-weight:700;">✔ Live Endpoints Tested (prime-vectors.onrender.com/docs):</p>
+          <p style="font-size:12.5px; color:#cbd5e1; margin-top:4px;">GET /api/demo-locations • POST /api/calculate-roi • POST /api/analyze-roof • CSV Report Export</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>ROOFWISE • https://prime-vectors.onrender.com/docs</span>
+      <span>Slide 7 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: CODE & IMPLEMENTATION (2/2) -->
+  <section class="slide dark">
+    <div class="topbar">
+      <div class="pill">07 • CODE &amp; IMPLEMENTATION (2/2)</div>
+      <div class="brand">3 PRE-LOADED JAIPUR DEMO SITES</div>
+    </div>
+    <h2>Stage-Ready Demo: 3 Live Jaipur Sites</h2>
+    <p class="lead">Pre-loaded in the live backend so there is zero stage lag — covering Residential, Institutional, and Commercial/Industrial roofs.</p>
+
+    <div class="split-even">
+      <div class="diagram-box" style="padding:18px;">
+        <div class="diagram-title">Live App UI Wireframe (Vidyadhar Nagar Home — Verified)</div>
+        <svg viewBox="0 0 540 335" width="100%" height="325">
+          <rect x="10" y="10" width="520" height="315" rx="14" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+          <rect x="10" y="10" width="520" height="34" rx="14" fill="#1e293b"/>
+          <circle cx="32" cy="27" r="5" fill="#ef4444"/>
+          <circle cx="48" cy="27" r="5" fill="#f59e0b"/>
+          <circle cx="64" cy="27" r="5" fill="#10b981"/>
+          <text x="270" y="31" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">ROOFWISE — Live Render Demo Dashboard</text>
+
+          <rect x="24" y="56" width="275" height="252" rx="10" fill="#172554" stroke="#3b82f6"/>
+          <rect x="36" y="68" width="250" height="32" rx="6" fill="#0f172a" stroke="#fbbf24"/>
+          <text x="48" y="88" fill="#fbbf24" font-size="11.5" font-weight="700">▼ 1. Vidyadhar Nagar Home (120 m²)</text>
+
+          <rect x="75" y="122" width="175" height="120" rx="6" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="92" y="138" width="140" height="86" rx="4" fill="#0284c7" opacity="0.85"/>
+          <text x="162" y="176" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">4.4 kW (8 Panels)</text>
+          <text x="162" y="196" text-anchor="middle" fill="#bae6fd" font-size="11">Bill: ₹4,500/mo</text>
+          <text x="162" y="213" text-anchor="middle" fill="#fde68a" font-size="10.5">PVGIS: 1,449.5 kWh/kW/yr</text>
+          <text x="162" y="285" text-anchor="middle" fill="#93c5fd" font-size="11.5">Gemini Vision + PVGIS 5.3 Live</text>
+
+          <rect x="312" y="56" width="204" height="252" rx="10" fill="#1e293b" stroke="#10b981"/>
+          <text x="414" y="80" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="800">LIVE FINTECH OUTPUT</text>
+          <rect x="326" y="92" width="176" height="44" rx="8" fill="#0f172a"/>
+          <text x="336" y="110" fill="#94a3b8" font-size="10.5">Net Cost (after ₹78k Sub.)</text>
+          <text x="336" y="128" fill="#fbbf24" font-size="15.5" font-weight="800">₹1,64,000</text>
+
+          <rect x="326" y="144" width="176" height="44" rx="8" fill="#0f172a"/>
+          <text x="336" y="162" fill="#94a3b8" font-size="10.5">25-Yr Net Profit / CO₂</text>
+          <text x="336" y="180" fill="#38bdf8" font-size="14" font-weight="800">₹15.75L • 130.7t</text>
+
+          <rect x="326" y="196" width="176" height="44" rx="8" fill="#064e3b"/>
+          <text x="336" y="214" fill="#a7f3d0" font-size="10.5">Payback Period</text>
+          <text x="336" y="232" fill="#ffffff" font-size="16" font-weight="800">3.1 Years</text>
+
+          <rect x="326" y="250" width="176" height="42" rx="8" fill="#10b981"/>
+          <text x="414" y="276" text-anchor="middle" fill="#022c22" font-size="12.5" font-weight="800">Download CSV Report</text>
+        </svg>
+      </div>
+
+      <div class="cards-col">
+        <div class="card">
+          <h3>1. Vidyadhar Nagar Home (Residential)</h3>
+          <p><strong>120 m² • ₹4,500/mo bill</strong> • <strong>4.4 kW</strong> (8 panels) • ₹78,000 Subsidy • Net <strong>₹1.64L</strong> • <strong>3.1 Yrs Payback</strong> • <strong>₹15.75L</strong> 25-Yr Profit.</p>
+        </div>
+        <div class="card">
+          <h3>2. Arya College Campus, Kukas (Institutional)</h3>
+          <p><strong>850 m² • ₹1.5L/mo bill</strong> • <strong>130.35 kW</strong> (237 panels) • 40% AD Tax Shield (₹14.43L) • <strong>2.8 Yrs Payback</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>3. Sitapura Industrial Unit (Commercial)</h3>
+          <p><strong>600 m² • ₹95,000/mo bill</strong> • <strong>82.5 kW</strong> (150 panels) • 40% AD Tax Shield (₹9.13L) • <strong>2.8 Yrs Payback</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>ROOFWISE • Live Demo Presets from backend/data/jaipur_data.json</span>
+      <span>Slide 8 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: IMPACT & BUSINESS MODEL -->
+  <section class="slide">
+    <div class="topbar">
+      <div class="pill">08 • IMPACT, BUSINESS MODEL &amp; ASK</div>
+      <div class="brand">ROOFWISE • EN2-26</div>
+    </div>
+    <h2>Make rooftop solar easier to trust &amp; scale</h2>
+    <p class="lead">Connecting homeowners, factories, Solar EPC installers, and NBFC lenders on one verified live platform.</p>
+
+    <div class="split">
+      <div class="cards-col">
+        <div class="card" style="border-left:5px solid #16a34a;">
+          <h3>Why RoofWise Matters</h3>
+          <p>• Instant feasibility across India using live PVGIS 5.3 + Gemini Vision<br/>• Bill-capped sizing prevents wasted CapEx &amp; boosts trust</p>
+        </div>
+        <div class="card" style="border-left:5px solid #d97706;">
+          <h3>B2B SaaS Revenue Model</h3>
+          <p>• <strong>₹4,999/mo</strong> EPC subscription for instant proposals &amp; CSV reports<br/>• <strong>₹500–₹1,500</strong> per pre-qualified solar installation lead</p>
+        </div>
+        <div class="card" style="border-left:5px solid #0284c7;">
+          <h3>What We Need Next</h3>
+          <p>• ISRO / OpenTopography LiDAR DSM datasets for 3D elevation<br/>• Pilot rooftops in Jaipur &amp; EPC mentor feedback</p>
+        </div>
+      </div>
+
+      <div class="diagram-box">
+        <div class="diagram-title">Ecosystem &amp; Business Model Flow Diagram</div>
+        <svg viewBox="0 0 600 380" width="100%" height="360">
+          <defs>
+            <marker id="arrowEco" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#0f172a" />
+            </marker>
+          </defs>
+
+          <circle cx="300" cy="190" r="68" fill="#0f172a" stroke="#10b981" stroke-width="4"/>
+          <text x="300" y="182" text-anchor="middle" fill="#fbbf24" font-size="16" font-weight="800">ROOFWISE</text>
+          <text x="300" y="203" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Live Render</text>
+          <text x="300" y="220" text-anchor="middle" fill="#6ee7b7" font-size="12">ROI Engine</text>
+
+          <rect x="25" y="28" width="195" height="82" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="122" y="58" text-anchor="middle" fill="#166534" font-size="14" font-weight="800">Homes &amp; Factories</text>
+          <text x="122" y="79" text-anchor="middle" fill="#15803d" font-size="12">Smart bill-sized kW</text>
+          <text x="122" y="96" text-anchor="middle" fill="#15803d" font-size="12">&amp; verified 3.1-yr ROI</text>
+
+          <rect x="380" y="28" width="195" height="82" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="477" y="58" text-anchor="middle" fill="#92400e" font-size="14" font-weight="800">Solar EPC Installers</text>
+          <text x="477" y="79" text-anchor="middle" fill="#b45309" font-size="12">₹4,999/mo SaaS or</text>
+          <text x="477" y="96" text-anchor="middle" fill="#b45309" font-size="12">per qualified lead</text>
+
+          <rect x="25" y="270" width="195" height="82" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+          <text x="122" y="300" text-anchor="middle" fill="#0369a1" font-size="14" font-weight="800">PVGIS + JVVNL + ISRO</text>
+          <text x="122" y="321" text-anchor="middle" fill="#0c4a6e" font-size="12">Live satellite yield</text>
+          <text x="122" y="338" text-anchor="middle" fill="#0c4a6e" font-size="12">&amp; LiDAR DSM ready</text>
+
+          <rect x="380" y="270" width="195" height="82" rx="14" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+          <text x="477" y="300" text-anchor="middle" fill="#5b21b6" font-size="14" font-weight="800">Banks &amp; NBFCs</text>
+          <text x="477" y="321" text-anchor="middle" fill="#6d28d9" font-size="12">Solar loan underwriting</text>
+          <text x="477" y="338" text-anchor="middle" fill="#6d28d9" font-size="12">via FastAPI JSON/CSV</text>
+
+          <path d="M 195 112 L 245 145" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrowEco)"/>
+          <path d="M 355 145 L 405 112" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrowEco)"/>
+          <path d="M 195 268 L 245 235" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrowEco)"/>
+          <path d="M 355 235 L 405 268" stroke="#0f172a" stroke-width="2.5" marker-end="url(#arrowEco)"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>ROOFWISE • Problem Code EN2-26</span>
+      <span>Slide 9 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: THANK YOU -->
+  <section class="slide dark">
+    <div class="topbar">
+      <div class="pill">ROOFWISE • EN2-26 • LIVE &amp; TESTED</div>
+      <div class="brand">INDIA 2026 • CLEAN TECH × FINTECH</div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; flex:1; gap:24px;">
+      <h1 style="font-size:62px; color:#ffffff;">Thank You</h1>
+      <p style="font-size:22px; color:#fbbf24; font-weight:700;">Turn any roof into a measurable solar investment decision.</p>
+
+      <div class="diagram-box" style="width:960px; height:auto; padding:22px;">
+        <div class="diagram-title" style="align-self:center;">End-to-End Live Verified Summary</div>
+        <svg viewBox="0 0 900 120" width="100%" height="110">
+          <rect x="10" y="20" width="185" height="76" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <text x="102" y="54" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="800">Gemini Vision</text>
+          <text x="102" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">Usable % &amp; Obstacles</text>
+
+          <text x="218" y="64" text-anchor="middle" fill="#fbbf24" font-size="24" font-weight="800">→</text>
+
+          <rect x="242" y="20" width="185" height="76" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+          <text x="334" y="54" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="800">EU PVGIS 5.3 Live</text>
+          <text x="334" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">1,449.5 kWh/kW/yr</text>
+
+          <text x="450" y="64" text-anchor="middle" fill="#fbbf24" font-size="24" font-weight="800">→</text>
+
+          <rect x="474" y="20" width="185" height="76" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+          <text x="566" y="54" text-anchor="middle" fill="#10b981" font-size="14" font-weight="800">JVVNL FinTech</text>
+          <text x="566" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">₹78k Sub. + 40% AD</text>
+
+          <text x="682" y="64" text-anchor="middle" fill="#10b981" font-size="24" font-weight="800">→</text>
+
+          <rect x="706" y="20" width="184" height="76" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+          <text x="798" y="54" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">2.8–3.1 Yr ROI</text>
+          <text x="798" y="75" text-anchor="middle" fill="#a7f3d0" font-size="12">₹15.75L Profit + CSV</text>
+        </svg>
+      </div>
+
+      <p style="font-size:16px; color:#94a3b8;">Live API: https://prime-vectors.onrender.com/docs • Team PRIME VECTORS (Gaurav, Bhavesh, Dubey)</p>
+    </div>
+
+    <div class="footer">
+      <span>ROOFWISE • Problem Code EN2-26</span>
+      <span>Slide 10 / 10</span>
+    </div>
+  </section>
+
+</body>
+</html>
